@@ -1,12 +1,9 @@
-const $=id=>document.getElementById(id);let students=JSON.parse(localStorage.getItem('edumaster_students')||'[]');let attendance=JSON.parse(localStorage.getItem('edumaster_attendance')||'{}');let grades=JSON.parse(localStorage.getItem('edumaster_grades')||'{}');const today=new Date().toISOString().slice(0,10);
-function save(){localStorage.setItem('edumaster_students',JSON.stringify(students));localStorage.setItem('edumaster_attendance',JSON.stringify(attendance));localStorage.setItem('edumaster_grades',JSON.stringify(grades));render()}
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.panel').forEach(p=>p.classList.add('hidden'));$(b.dataset.tab).classList.remove('hidden')});
-$('studentForm').onsubmit=e=>{e.preventDefault();students.push({id:Date.now(),name:$('studentName').value.trim(),group:$('studentGroup').value.trim()});$('studentName').value='';$('studentGroup').value='';save()};
-$('saveAttendance').onclick=()=>{document.querySelectorAll('[data-attendance]').forEach(s=>{attendance[today]=attendance[today]||{};attendance[today][s.dataset.attendance]=s.value});save();alert('تم حفظ الحضور على هذا الجهاز')};
-function render(){$('studentCount').textContent=students.length;let day=attendance[today]||{};$('presentCount').textContent=Object.values(day).filter(x=>x==='حاضر').length;$('absentCount').textContent=Object.values(day).filter(x=>x==='غائب').length;
-$('studentsList').innerHTML=students.map(s=>`<div class="student"><span><b>${esc(s.name)}</b><br><small>${esc(s.group||'بدون مجموعة')}</small></span><button onclick="removeStudent(${s.id})">حذف</button></div>`).join('')||'<p>لا يوجد طلاب حتى الآن.</p>';
-$('attendanceList').innerHTML=students.map(s=>`<div class="rowitem"><b>${esc(s.name)}</b><select data-attendance="${s.id}"><option>حاضر</option><option>غائب</option><option>متأخر</option></select></div>`).join('')||'<p>أضف الطلاب أولاً.</p>';
-$('gradesList').innerHTML=students.map(s=>`<div class="rowitem"><b>${esc(s.name)}</b><label>الدرجة <input type="number" min="0" max="100" value="${grades[s.id]??''}" data-grade="${s.id}" placeholder="من 100"></label></div>`).join('')||'<p>أضف الطلاب أولاً.</p>';
-document.querySelectorAll('[data-grade]').forEach(i=>i.onchange=()=>{grades[i.dataset.grade]=i.value;localStorage.setItem('edumaster_grades',JSON.stringify(grades))})}
-function removeStudent(id){if(confirm('حذف الطالب؟')){students=students.filter(s=>s.id!==id);save()}}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}render();
+const SUPABASE_URL = 'https://jqdqhlbanqofjkpzevwq.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_0w2Lc-3nkL0hjEMJR9DxLA_Q_EnXGzr';
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+console.log('EduMaster connected to Supabase');

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EduMaster | إدارة السنتر</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand">🎓 EduMaster</div><div class="sub">نظام إدارة السنتر التعليمي</div></header>
+<main>
+<section class="welcome"><div><h1>لوحة إدارة السنتر</h1><p>إدارة الطلاب والحضور والدرجات من مكان واحد</p></div><span class="tag">نسخة تجريبية</span></section>
+<nav><button class="tab active" data-tab="dashboard">الرئيسية</button><button class="tab" data-tab="students">الطلاب</button><button class="tab" data-tab="attendance">الحضور والغياب</button><button class="tab" data-tab="grades">الدرجات</button></nav>
+<section id="dashboard" class="panel">
+<div class="stats"><article><small>إجمالي الطلاب</small><strong id="studentCount">0</strong></article><article><small>الحضور اليوم</small><strong id="presentCount">0</strong></article><article><small>الغياب اليوم</small><strong id="absentCount">0</strong></article></div>
+<h2>ابدأ من هنا</h2><p>أضف الطلاب أولاً، ثم سجّل حضورهم ودرجاتهم.</p>
+</section>
+<section id="students" class="panel hidden"><h2>إضافة طالب</h2><form id="studentForm"><input id="studentName" placeholder="اسم الطالب" required><input id="studentGroup" placeholder="المجموعة / الصف"><button>إضافة الطالب</button></form><div id="studentsList"></div></section>
+<section id="attendance" class="panel hidden"><h2>تسجيل الحضور والغياب</h2><p class="hint">اختر حالة كل طالب ثم اضغط حفظ.</p><div id="attendanceList"></div><button id="saveAttendance">حفظ الحضور</button></section>
+<section id="grades" class="panel hidden"><h2>درجات الطلاب</h2><div id="gradesList"></div></section>
+<footer>EduMaster © 2026 — نموذج أولي تجريبي</footer>
+</main><script src="app.js"></script></body></html>
